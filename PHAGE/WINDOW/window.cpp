@@ -1,8 +1,10 @@
 #include "window.hpp"
 #include "../LOGGER/logger.hpp"
 #include <GLFW/glfw3.h>
+#include <vulkan/vulkan.h>
 
 GLFWwindow* window = NULL;
+VkInstance m_instance = NULL;
 
 bool WINDOW::CreateWindow()
 {
