@@ -1,0 +1,27 @@
+#include "renderer.hpp"
+#include "../LOGGER/logger.hpp"
+#include <sstream>
+#include <string>
+#include <glad/gl.h>
+#include <GLFW/glfw3.h>
+
+bool RENDERER::Init()
+{
+    int RawOpenGLVersion = gladLoadGL(glfwGetProcAddress);
+    if (RawOpenGLVersion == 0)
+    {
+        LOGGER::Fatal("OpenGL Initialize FAILED!");
+        return false;
+    }
+    int OpenGLVersionMajor = RawOpenGLVersion / 10000;
+    int OpenGLVersionMinor = (RawOpenGLVersion % 100);
+
+    LOGGER::Info("OpenGL " + std::to_string(OpenGLVersionMajor) + "." + std::to_string(OpenGLVersionMinor) + " Initialize SUCCESS!");
+    return true;
+}
+
+void RENDERER::Render()
+{
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+}

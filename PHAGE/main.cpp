@@ -5,8 +5,8 @@ int main()
 {
     if (!WINDOW::CreateWindow())
     {
-        LOGGER::Fatal("ALTERED HAS CRASHED! ERROR CODE: 2 (Create Window FAILED)");
-        return 2;
+        WINDOW::DestroyWindow();
+        return -1;
     }
 
     while (!WINDOW::ShouldClose())
@@ -15,4 +15,5 @@ int main()
     }
 
     WINDOW::DestroyWindow();
+    return 0;
 }

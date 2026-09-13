@@ -2,6 +2,8 @@
 
 set -e
 
+rm -rf ALTERED build
+
 cleanup() {
     echo "Compile FAILED!"
 }

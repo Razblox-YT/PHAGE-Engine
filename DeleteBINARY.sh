@@ -2,6 +2,6 @@
 
 set -e
 
-rm -rf ALTERED
+rm -rf ALTERED build
 
 echo "Binary successfully deleted!"

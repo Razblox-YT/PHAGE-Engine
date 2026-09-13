@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.15)
 
-project(ALTERED LANGUAGES CXX)
+project(ALTERED LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -18,17 +18,24 @@ FetchContent_Declare(
 )
 
 FetchContent_Declare(
-    Vulkan-Headers
-    GIT_REPOSITORY https://github.com/KhronosGroup/Vulkan-Headers.git
-    GIT_TAG vulkan-sdk-1.4.321
+    glad
+    GIT_REPOSITORY https://github.com/Dav1dde/glad.git
+    GIT_TAG v2.0.6
+    GIT_SHALLOW TRUE
 )
 
 FetchContent_MakeAvailable(
     glfw
-    Vulkan-Headers
+    glad
 )
 
-find_package(Vulkan REQUIRED)
+add_subdirectory("${glad_SOURCE_DIR}/cmake" glad_cmake)
+
+glad_add_library(glad_gl 
+    REPRODUCIBLE 
+    LOADER 
+    API gl:core=4.6
+)
 
 file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/PHAGE/*.cpp"
@@ -44,6 +51,5 @@ target_link_libraries(
     ${PROJECT_NAME}
     PRIVATE
         glfw
-        Vulkan::Vulkan
-        Vulkan::Headers
+        glad_gl
 )

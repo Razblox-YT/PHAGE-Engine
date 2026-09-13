@@ -1,10 +1,9 @@
 #include "window.hpp"
 #include "../LOGGER/logger.hpp"
+#include "../RENDERER/renderer.hpp"
 #include <GLFW/glfw3.h>
-#include <vulkan/vulkan.h>
 
 GLFWwindow* window = NULL;
-VkInstance m_instance = NULL;
 
 bool WINDOW::CreateWindow()
 {
@@ -18,6 +17,10 @@ bool WINDOW::CreateWindow()
         LOGGER::Fatal("GLFW Initialize FAILED!");
         return false;
     }
+
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     LOGGER::Info("GLFW Initialize SUCCESS!");
 
@@ -46,6 +49,11 @@ bool WINDOW::CreateWindow()
 
     glfwMakeContextCurrent(window);
 
+    if (!RENDERER::Init())
+    {
+        return false;
+    }
+ 
     return true;
 }
 
@@ -56,8 +64,9 @@ bool WINDOW::ShouldClose()
 
 void WINDOW::PollEvents()
 {
-    glfwSwapBuffers(window);
     glfwPollEvents();
+    RENDERER::Render();
+    glfwSwapBuffers(window);
 }
 
 void WINDOW::DestroyWindow()
