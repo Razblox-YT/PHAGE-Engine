@@ -69,12 +69,15 @@ void WINDOW::PollEvents()
     glfwSwapBuffers(window);
 }
 
-void WINDOW::DestroyWindow()
+void WINDOW::DestroyWindow(bool IsFatal)
 {
     if (window != NULL)
     {
         glfwDestroyWindow(window);
     }
     glfwTerminate();
-    LOGGER::Info("Game successfully shut down!");
+    if (!IsFatal)
+    {
+        LOGGER::Info("Game successfully shut down!");
+    }
 }
