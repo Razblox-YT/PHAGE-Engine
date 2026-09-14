@@ -6,8 +6,7 @@ private:
     unsigned int ProgramID;
 
 public:
-    bool CreateVertex();
-    bool CreateFragment();
+    bool Create();
     bool Destroy();
     bool Link();
     bool Bind();

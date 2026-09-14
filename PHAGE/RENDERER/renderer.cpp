@@ -38,5 +38,5 @@ void RENDERER::BeginFrame()
 
 void RENDERER::Render()
 {
-    
+    RENDERER::BeginFrame();
 }

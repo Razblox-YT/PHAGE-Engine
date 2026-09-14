@@ -65,7 +65,6 @@ bool WINDOW::ShouldClose()
 void WINDOW::PollEvents()
 {
     glfwPollEvents();
-    RENDERER::BeginFrame();
     RENDERER::Render();
     glfwSwapBuffers(window);
 }
