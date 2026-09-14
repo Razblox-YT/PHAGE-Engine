@@ -69,7 +69,7 @@ void WINDOW::PollEvents()
     glfwSwapBuffers(window);
 }
 
-void WINDOW::DestroyWindow()
+void WINDOW::DestroyWindow(bool IsFatal)
 {
     if (window != NULL)
     {
