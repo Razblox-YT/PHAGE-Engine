@@ -65,7 +65,7 @@ bool WINDOW::ShouldClose()
 void WINDOW::PollEvents()
 {
     glfwPollEvents();
-    RENDERER::Render();
+    RENDERER::BeginFrame();
     glfwSwapBuffers(window);
 }
 
@@ -74,6 +74,7 @@ void WINDOW::DestroyWindow()
     if (window != NULL)
     {
         glfwDestroyWindow(window);
+        LOGGER::Info("Destroying window!");
     }
     glfwTerminate();
     LOGGER::Info("Game shut down!");

@@ -20,8 +20,17 @@ bool RENDERER::Init()
     return true;
 }
 
-void RENDERER::Render()
+void RENDERER::SetClearColor(float r, float g, float b)
 {
-    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClearColor(r, g, b, 1.0f);
+}
+
+void RENDERER::Clear()
+{
     glClear(GL_COLOR_BUFFER_BIT);
+}
+
+void RENDERER::BeginFrame()
+{
+    RENDERER::Clear();
 }
