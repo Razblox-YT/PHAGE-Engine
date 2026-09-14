@@ -18,8 +18,8 @@ bool WINDOW::CreateWindow()
         return false;
     }
 
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     LOGGER::Info("GLFW Initialize SUCCESS!");
@@ -76,5 +76,5 @@ void WINDOW::DestroyWindow()
         glfwDestroyWindow(window);
     }
     glfwTerminate();
-    LOGGER::Info("Game successfully shut down!");
+    LOGGER::Info("Game shut down!");
 }
