@@ -2,9 +2,14 @@
 
 class SHADER
 {
+private:
+    unsigned int ProgramID;
+
 public:
-    static bool Create();
-    static bool Destroy();
-    static bool Bind();
-    static bool Unbind();
+    bool CreateVertex();
+    bool CreateFragment();
+    bool Destroy();
+    bool Link();
+    bool Bind();
+    bool Unbind();
 }
