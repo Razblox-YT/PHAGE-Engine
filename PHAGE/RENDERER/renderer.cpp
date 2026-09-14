@@ -1,5 +1,6 @@
 #include "renderer.hpp"
 #include "../LOGGER/logger.hpp"
+#include "../SHADER/shader.hpp"
 #include <sstream>
 #include <string>
 #include <glad/gl.h>
@@ -37,5 +38,5 @@ void RENDERER::BeginFrame()
 
 void RENDERER::Render()
 {
-    RENDERER::BeginFrame();
+    
 }
