@@ -34,3 +34,8 @@ void RENDERER::BeginFrame()
 {
     RENDERER::Clear();
 }
+
+void RENDERER::Render()
+{
+    RENDERER::BeginFrame();
+}
