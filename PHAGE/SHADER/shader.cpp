@@ -94,6 +94,11 @@ bool SHADER::Link()
 
     LOGGER::Info("Program linking SUCCESS!");
 
+    glDeleteShader(VertexShaderID);
+    LOGGER::Info("Deleting raw Vertex Shader...");
+    glDeleteShader(FragmentShaderID);
+    LOGGER::Info("Deleting raw Fragment Shader...");
+
     return true;
 }
 
@@ -106,16 +111,11 @@ bool SHADER::Bind()
 bool SHADER::Unbind()
 {
     glUseProgram(0);
-    LOGGER::Info("Stopped using program " + std::to_string(ProgramID));
     return true;
 }
 
 bool SHADER::Destroy()
 {
-    glDeleteShader(VertexShaderID);
-    LOGGER::Info("Deleting Vertex Shader...");
-    glDeleteShader(FragmentShaderID);
-    LOGGER::Info("Deleting Fragment Shader...");
     glDeleteProgram(ProgramID);
     LOGGER::Info("Deleting Program...");
     return true;

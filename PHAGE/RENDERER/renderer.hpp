@@ -6,8 +6,8 @@ public:
     int RawOpenGLVersion;
     int OpenGLVersionMajor;
     int OpenGLVersionMinor;
-    unsigned int VBO;
-    unsigned int VAO;
+    static unsigned int VBO;
+    static unsigned int VAO;
     static bool InitGL();
     static bool InitVBO();
     static bool InitVAO();
