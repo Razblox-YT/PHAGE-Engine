@@ -100,7 +100,6 @@ bool SHADER::Link()
 bool SHADER::Bind()
 {
     glUseProgram(ProgramID);
-    LOGGER::Info("Using program " + std::to_string(ProgramID));
     return true;
 }
 
