@@ -55,18 +55,6 @@ bool WINDOW::CreateWindow()
         return false;
     }
 
-    if (!RENDERER::InitVBO())
-    {
-        LOGGER::Fatal("VBO Initialize FAILED!");
-        return false;
-    }
- 
-    if (!RENDERER::InitVAO())
-    {
-        LOGGER::Fatal("VAO Initialize FAILED!");
-        return false;
-    }
-
     return true;
 }
 

@@ -22,7 +22,6 @@ const char* FragmentSource =
 
 bool SHADER::Create()
 {
-    //Vertex
     VertexShaderID = glCreateShader(GL_VERTEX_SHADER);
     LOGGER::Info("Vertex Shader CREATED! ID: " + std::to_string(VertexShaderID));
 
@@ -43,7 +42,6 @@ bool SHADER::Create()
 
     LOGGER::Info("Vertex Shader compilation SUCCESS!");
 
-    //Fragment
     FragmentShaderID = glCreateShader(GL_FRAGMENT_SHADER);
     LOGGER::Info("Fragment Shader CREATED! ID: " + std::to_string(FragmentShaderID));
 
