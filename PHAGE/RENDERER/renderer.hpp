@@ -15,4 +15,5 @@ public:
     static void Clear();
     static void SetClearColor(float r, float g, float b);
     static void Render();
+    static void DestroyRenderer();
 };

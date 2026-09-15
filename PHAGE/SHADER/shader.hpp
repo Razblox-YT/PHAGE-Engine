@@ -13,4 +13,4 @@ public:
     bool Link();
     bool Bind();
     bool Unbind();
-}
+};

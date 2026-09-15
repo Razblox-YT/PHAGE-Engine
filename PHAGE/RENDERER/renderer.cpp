@@ -6,6 +6,8 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 
+SHADER MainShader;
+
 bool RENDERER::InitGL()
 {
     int RawOpenGLVersion = gladLoadGL(glfwGetProcAddress);
@@ -17,6 +19,17 @@ bool RENDERER::InitGL()
     int OpenGLVersionMinor = (RawOpenGLVersion % 100);
 
     LOGGER::Info("OpenGL " + std::to_string(OpenGLVersionMajor) + "." + std::to_string(OpenGLVersionMinor) + " Initialize SUCCESS!");
+
+    if (!MainShader.Create())
+    {
+        return false;
+    }
+
+    if (!MainShader.Link())
+    {
+        return false;
+    }
+
     return true;
 }
 
@@ -50,4 +63,10 @@ void RENDERER::BeginFrame()
 void RENDERER::Render()
 {
     RENDERER::BeginFrame();
+}
+
+void RENDERER::DestroyRenderer()
+{
+    MainShader.Unbind();
+    MainShader.Destroy();
 }

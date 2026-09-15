@@ -15,5 +15,6 @@ int main()
     }
 
     WINDOW::DestroyWindow();
+    LOGGER::Info("ALTERED has closed.");
     return 0;
 }

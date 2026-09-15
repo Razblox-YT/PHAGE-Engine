@@ -87,8 +87,9 @@ void WINDOW::DestroyWindow()
     if (window != NULL)
     {
         glfwDestroyWindow(window);
-        LOGGER::Info("Destroying window!");
+        LOGGER::Info("Destroying Window!");
+        RENDERER::DestroyRenderer();
+        LOGGER::Info("Destroying Renderer!");
     }
     glfwTerminate();
-    LOGGER::Info("Game shut down!");
 }
