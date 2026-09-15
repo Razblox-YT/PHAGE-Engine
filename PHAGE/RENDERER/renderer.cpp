@@ -63,6 +63,7 @@ void RENDERER::BeginFrame()
 void RENDERER::Render()
 {
     RENDERER::BeginFrame();
+    MainShader.Bind();
 }
 
 void RENDERER::DestroyRenderer()
