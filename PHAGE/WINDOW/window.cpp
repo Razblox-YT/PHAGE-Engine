@@ -49,11 +49,24 @@ bool WINDOW::CreateWindow()
 
     glfwMakeContextCurrent(window);
 
-    if (!RENDERER::Init())
+    if (!RENDERER::InitGL())
     {
+        LOGGER::Fatal("OpenGL Initialize FAILED!");
+        return false;
+    }
+
+    if (!RENDERER::InitVBO())
+    {
+        LOGGER::Fatal("VBO Initialize FAILED!");
         return false;
     }
  
+    if (!RENDERER::InitVAO())
+    {
+        LOGGER::Fatal("VAO Initialize FAILED!");
+        return false;
+    }
+
     return true;
 }
 
