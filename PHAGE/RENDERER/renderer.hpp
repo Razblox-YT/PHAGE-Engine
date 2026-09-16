@@ -1,5 +1,8 @@
 #pragma once
 
+#include "VBO/vbo.hpp"
+#include "VAO/vao.hpp"
+
 class RENDERER
 {
 public:
@@ -12,4 +15,7 @@ public:
     static void SetClearColor(float r, float g, float b);
     static void Render();
     static void DestroyRenderer();
+private:
+    static VBO TriangleVBO;
+    static VAO TriangleVAO;
 };

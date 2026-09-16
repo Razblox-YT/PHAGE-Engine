@@ -1,6 +1,8 @@
 #include "renderer.hpp"
 #include "../LOGGER/logger.hpp"
 #include "../SHADER/shader.hpp"
+#include "VBO/vbo.hpp"
+#include "VAO/vao.hpp"
 #include <sstream>
 #include <string>
 #include <glad/gl.h>
