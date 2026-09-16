@@ -19,6 +19,9 @@ bool RENDERER::InitGL()
     int OpenGLVersionMinor = (RawOpenGLVersion % 100);
 
     LOGGER::Info("OpenGL " + std::to_string(OpenGLVersionMajor) + "." + std::to_string(OpenGLVersionMinor) + " Initialize SUCCESS!");
+    
+    glEnable(GL_DEPTH_TEST);
+
     return true;
 }
 

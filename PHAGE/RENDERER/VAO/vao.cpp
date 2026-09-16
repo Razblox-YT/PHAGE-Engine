@@ -4,7 +4,7 @@
 bool VAO::Create()
 {
     glGenVertexArrays(1, &ID);
-    LOGGER::Info("Created VAO " + std::to_string(ID))
+    LOGGER::Info("Created VAO " + std::to_string(ID));
     return true;
 }
 
@@ -44,7 +44,7 @@ void VAO::Destroy()
     if (ID != 0)
     {
         glDeleteVertexArrays(1, &ID);
-        LOGGER::Info("Deleted VAO " + std::to_string(ID))
+        LOGGER::Info("Deleted VAO " + std::to_string(ID));
         ID = 0;
     }
 }
