@@ -1,6 +1,7 @@
 #include "window.hpp"
 #include "../LOGGER/logger.hpp"
 #include "../RENDERER/renderer.hpp"
+#include "../INPUT/input.hpp"
 #include <GLFW/glfw3.h>
 
 GLFWwindow* window = NULL;
@@ -54,6 +55,9 @@ bool WINDOW::CreateWindow()
         LOGGER::Fatal("OpenGL Initialize FAILED!");
         return false;
     }
+
+    INPUT::Init(window);
+    LOGGER::Info("Setting up input...");
 
     return true;
 }

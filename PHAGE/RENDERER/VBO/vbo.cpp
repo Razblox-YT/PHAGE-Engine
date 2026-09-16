@@ -8,7 +8,7 @@ bool VBO::Create(const void* data, unsigned int size)
     glBindBuffer(GL_ARRAY_BUFFER, ID);
     glBufferData(GL_ARRAY_BUFFER, size, data, GL_STATIC_DRAW);
 
-    LOGGER::Info("Created VBO " + std::to_string(ID))
+    LOGGER::Info("Created VBO " + std::to_string(ID));
 
     return true;
 }
@@ -28,7 +28,7 @@ void VBO::Destroy()
     if (ID != 0)
     {
         glDeleteBuffers(1, &ID);
-        LOGGER::Info("Deleted VBO " + std::to_string(ID))
+        LOGGER::Info("Deleted VBO " + std::to_string(ID));
         ID = 0;
     }
 }
