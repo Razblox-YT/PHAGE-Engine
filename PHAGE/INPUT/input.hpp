@@ -3,169 +3,196 @@
 
 class INPUT
 {
+private:
+    static GLFWwindow* WindowRef;
+
 public:
     enum class KeyboardKey
     {
-        A,
-        B,
-        C,
-        D,
-        E,
-        F,
-        G,
-        H,
-        I,
-        J,
-        K,
-        L,
-        M,
-        N,
-        O,
-        P,
-        Q,
-        R,
-        S,
-        T,
-        U,
-        V,
-        W,
-        X,
-        Y,
-        Z,
+        A = GLFW_KEY_A,
+        B = GLFW_KEY_B,
+        C = GLFW_KEY_C,
+        D = GLFW_KEY_D,
+        E = GLFW_KEY_E,
+        F = GLFW_KEY_F,
+        G = GLFW_KEY_G,
+        H = GLFW_KEY_H,
+        I = GLFW_KEY_I,
+        J = GLFW_KEY_J,
+        K = GLFW_KEY_K,
+        L = GLFW_KEY_L,
+        M = GLFW_KEY_M,
+        N = GLFW_KEY_N,
+        O = GLFW_KEY_O,
+        P = GLFW_KEY_P,
+        Q = GLFW_KEY_Q,
+        R = GLFW_KEY_R,
+        S = GLFW_KEY_S,
+        T = GLFW_KEY_T,
+        U = GLFW_KEY_U,
+        V = GLFW_KEY_V,
+        W = GLFW_KEY_W,
+        X = GLFW_KEY_X,
+        Y = GLFW_KEY_Y,
+        Z = GLFW_KEY_Z,
 
-        Num0,
-        Num1,
-        Num2,
-        Num3,
-        Num4,
-        Num5,
-        Num6,
-        Num7,
-        Num8,
-        Num9,
-        NumDel,
-        NumEnter,
-        NumPlus,
-        NumMinus,
-        NumStar,
-        NumForwardSlash,
+        Zero = GLFW_KEY_0,
+        One = GLFW_KEY_1,
+        Two = GLFW_KEY_2,
+        Three = GLFW_KEY_3,
+        Four = GLFW_KEY_4,
+        Five = GLFW_KEY_5,
+        Six = GLFW_KEY_6,
+        Seven = GLFW_KEY_7,
+        Eight = GLFW_KEY_8,
+        Nine = GLFW_KEY_9,
 
-        Escape,
-        Enter,
-        Tab,
-        Backspace,
-        Space,
-        ForwardSlash,
-        Backslash,
-        Grave,
+        Minus = GLFW_KEY_MINUS,
+        Equal = GLFW_KEY_EQUAL,
+        LeftBracket = GLFW_KEY_LEFT_BRACKET,
+        RightBracket = GLFW_KEY_RIGHT_BRACKET,
+        Semicolon = GLFW_KEY_SEMICOLON,
+        Apostrophe = GLFW_KEY_APOSTROPHE,
+        Comma = GLFW_KEY_COMMA,
+        Period = GLFW_KEY_PERIOD,
 
-        LeftShift,
-        RightShift,
-        LeftControl,
-        RightControl,
-        LeftAlt,
-        RightAlt,
-        CapsLock,
+        Num0 = GLFW_KEY_KP_0,
+        Num1 = GLFW_KEY_KP_1,
+        Num2 = GLFW_KEY_KP_2,
+        Num3 = GLFW_KEY_KP_3,
+        Num4 = GLFW_KEY_KP_4,
+        Num5 = GLFW_KEY_KP_5,
+        Num6 = GLFW_KEY_KP_6,
+        Num7 = GLFW_KEY_KP_7,
+        Num8 = GLFW_KEY_KP_8,
+        Num9 = GLFW_KEY_KP_9,
+        NumDel = GLFW_KEY_KP_DECIMAL,
+        NumEnter = GLFW_KEY_KP_ENTER,
+        NumPlus = GLFW_KEY_KP_ADD,
+        NumMinus = GLFW_KEY_KP_SUBTRACT,
+        NumStar = GLFW_KEY_KP_MULTIPLY,
+        NumForwardSlash = GLFW_KEY_KP_DIVIDE,
 
-        LeftArrow,
-        RightArrow,
-        UpArrow,
-        DownArrow,
+        Escape = GLFW_KEY_ESCAPE,
+        Enter = GLFW_KEY_ENTER,
+        Tab = GLFW_KEY_TAB,
+        Backspace = GLFW_KEY_BACKSPACE,
+        Space = GLFW_KEY_SPACE,
 
-        Insert,
-        Delete,
-        Home,
-        End,
-        PageUp,
-        PageDown,
+        ForwardSlash = GLFW_KEY_SLASH,
+        Backslash = GLFW_KEY_BACKSLASH,
+        Grave = GLFW_KEY_GRAVE_ACCENT,
 
-        F1,
-        F2,
-        F3,
-        F4,
-        F5,
-        F6,
-        F7,
-        F8,
-        F9,
-        F10,
-        F11,
-        F12,
-        F13,
-        F14,
-        F15,
-        F16,
-        F17,
-        F18,
-        F19,
-        F20,
-        F21,
-        F22,
-        F23,
-        F24,
-        F25
+        LeftShift = GLFW_KEY_LEFT_SHIFT,
+        RightShift = GLFW_KEY_RIGHT_SHIFT,
+        LeftControl = GLFW_KEY_LEFT_CONTROL,
+        RightControl = GLFW_KEY_RIGHT_CONTROL,
+        LeftAlt = GLFW_KEY_LEFT_ALT,
+        RightAlt = GLFW_KEY_RIGHT_ALT,
+        CapsLock = GLFW_KEY_CAPS_LOCK,
+
+        LeftArrow = GLFW_KEY_LEFT,
+        RightArrow = GLFW_KEY_RIGHT,
+        UpArrow = GLFW_KEY_UP,
+        DownArrow = GLFW_KEY_DOWN,
+
+        Insert = GLFW_KEY_INSERT,
+        Delete = GLFW_KEY_DELETE,
+        Home = GLFW_KEY_HOME,
+        End = GLFW_KEY_END,
+        PageUp = GLFW_KEY_PAGE_UP,
+        PageDown = GLFW_KEY_PAGE_DOWN,
+
+        F1 = GLFW_KEY_F1,
+        F2 = GLFW_KEY_F2,
+        F3 = GLFW_KEY_F3,
+        F4 = GLFW_KEY_F4,
+        F5 = GLFW_KEY_F5,
+        F6 = GLFW_KEY_F6,
+        F7 = GLFW_KEY_F7,
+        F8 = GLFW_KEY_F8,
+        F9 = GLFW_KEY_F9,
+        F10 = GLFW_KEY_F10,
+        F11 = GLFW_KEY_F11,
+        F12 = GLFW_KEY_F12,
+        F13 = GLFW_KEY_F13,
+        F14 = GLFW_KEY_F14,
+        F15 = GLFW_KEY_F15,
+        F16 = GLFW_KEY_F16,
+        F17 = GLFW_KEY_F17,
+        F18 = GLFW_KEY_F18,
+        F19 = GLFW_KEY_F19,
+        F20 = GLFW_KEY_F20,
+        F21 = GLFW_KEY_F21,
+        F22 = GLFW_KEY_F22,
+        F23 = GLFW_KEY_F23,
+        F24 = GLFW_KEY_F24,
+        F25 = GLFW_KEY_F25
     };
 
     enum class MouseKey
     {
-        Left,
-        Right,
-        Middle,
+        Left = GLFW_MOUSE_BUTTON_LEFT,
+        Right = GLFW_MOUSE_BUTTON_RIGHT,
+        Middle = GLFW_MOUSE_BUTTON_MIDDLE,
 
-        Button4,
-        Button5,
-        Button6,
-        Button7,
-        Button8
+        Button4 = GLFW_MOUSE_BUTTON_4,
+        Button5 = GLFW_MOUSE_BUTTON_5,
+        Button6 = GLFW_MOUSE_BUTTON_6,
+        Button7 = GLFW_MOUSE_BUTTON_7,
+        Button8 = GLFW_MOUSE_BUTTON_8
     };
 
     enum class GamepadKey
     {
-        ButtonDown,
-        ButtonRight,
-        ButtonLeft,
-        ButtonUp,
+        ButtonDown = GLFW_GAMEPAD_BUTTON_A,
+        ButtonRight = GLFW_GAMEPAD_BUTTON_B,
+        ButtonLeft = GLFW_GAMEPAD_BUTTON_X,
+        ButtonUp = GLFW_GAMEPAD_BUTTON_Y,
 
-        L1,
-        R1,
+        L1 = GLFW_GAMEPAD_BUTTON_LEFT_BUMPER,
+        R1 = GLFW_GAMEPAD_BUTTON_RIGHT_BUMPER,
 
-        Back,
-        Start,
+        Back = GLFW_GAMEPAD_BUTTON_BACK,
+        Start = GLFW_GAMEPAD_BUTTON_START,
 
-        L3,
-        R3,
+        L3 = GLFW_GAMEPAD_BUTTON_LEFT_THUMB,
+        R3 = GLFW_GAMEPAD_BUTTON_RIGHT_THUMB,
 
-        DPadUp,
-        DPadDown,
-        DPadLeft,
-        DPadRight
+        DPadUp = GLFW_GAMEPAD_BUTTON_DPAD_UP,
+        DPadDown = GLFW_GAMEPAD_BUTTON_DPAD_DOWN,
+        DPadLeft = GLFW_GAMEPAD_BUTTON_DPAD_LEFT,
+        DPadRight = GLFW_GAMEPAD_BUTTON_DPAD_RIGHT
     };
 
-    enum class MouseMove
+    enum class MouseAxis
     {
         X,
         Y
     };
 
-    enum class GamepadMove
+    enum class GamepadAxis
     {
-        L3X,
-        L3Y,
-        R3X,
-        R3Y
+        L2 = GLFW_GAMEPAD_AXIS_LEFT_TRIGGER,
+        L3X = GLFW_GAMEPAD_AXIS_LEFT_X,
+        L3Y = GLFW_GAMEPAD_AXIS_LEFT_Y,
+
+        R2 = GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER,
+        R3X = GLFW_GAMEPAD_AXIS_RIGHT_X,
+        R3Y = GLFW_GAMEPAD_AXIS_RIGHT_Y
     };
 
     static void Init(GLFWwindow* window);
+    static void Update();
 
     static bool IsKeyboardKeyJustPressed(KeyboardKey);
     static bool IsKeyboardKeyHeld(KeyboardKey);
 
     static bool IsMouseKeyJustPressed(MouseKey);
     static bool IsMouseKeyHeld(MouseKey);
+    static float GetMouseAxis(MouseAxis);
 
     static bool IsGamepadKeyJustPressed(GamepadKey);
     static bool IsGamepadKeyHeld(GamepadKey);
-
-    static float GetMouseMove(MouseMove);
-    static float GetGamepadMove(GamepadMove);
+    static float GetGamepadAxis(GamepadAxis);
 };
