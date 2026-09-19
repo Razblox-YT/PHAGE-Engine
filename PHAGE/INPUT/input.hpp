@@ -205,7 +205,7 @@ public:
         R3Y = GLFW_GAMEPAD_AXIS_RIGHT_Y
     };
 
-    enum class ControllerTypes
+    enum class ControllerType
     {
         Xbox,
         PlayStation,
@@ -214,9 +214,11 @@ public:
         Generic
     };
 
-    static ControllerTypes DetectControllerType(int controller);
+    static ControllerType DetectControllerType(int controller);
 
-    enum class ControllerGlyphs
+    static ControllerType CurrentControllerType;
+
+    enum class ControllerGlyph
     {
         Auto,
         Xbox,
@@ -225,7 +227,7 @@ public:
         Steam
     };
 
-    static ControllerGlyphs GlyphType;
+    static ControllerGlyph CurrentControllerGlyph;
 
     static void Init(GLFWwindow* window);
     static void UpdatePrePoll();

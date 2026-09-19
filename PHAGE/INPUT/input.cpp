@@ -22,9 +22,9 @@ float INPUT::MouseScrollY = 0.0f;
 double INPUT::LastMouseX = 0.0;
 double INPUT::LastMouseY = 0.0;
 
-INPUT::ControllerGlyphs INPUT::GlyphType = INPUT::ControllerGlyphs::Auto;
+INPUT::ControllerGlyph INPUT::CurrentControllerGlyph = INPUT::ControllerGlyph::Auto;
 
-INPUT::ControllerTypes INPUT::DetectControllerType(int controller)
+INPUT::ControllerType INPUT::DetectControllerType(int controller)
 {
     const char* JoystickName = glfwGetJoystickName(controller);
     const char* GamepadName = glfwGetGamepadName(controller);
@@ -36,25 +36,25 @@ INPUT::ControllerTypes INPUT::DetectControllerType(int controller)
     else if (JoystickName)
         Name = JoystickName;
     else
-        return ControllerTypes::Generic;
+        return ControllerType::Generic;
 
     if (Name.find("Xbox") != std::string::npos)
-        return ControllerTypes::Xbox;
+        return ControllerType::Xbox;
 
     if (Name.find("DualSense") != std::string::npos ||
         Name.find("DualShock") != std::string::npos ||
         Name.find("PlayStation") != std::string::npos)
-        return ControllerTypes::PlayStation;
+        return ControllerType::PlayStation;
 
     if (Name.find("Nintendo") != std::string::npos ||
         Name.find("Switch") != std::string::npos ||
         Name.find("Joy-Con") != std::string::npos)
-        return ControllerTypes::Nintendo;
+        return ControllerType::Nintendo;
 
     if (Name.find("Steam") != std::string::npos)
-        return ControllerTypes::Steam;
+        return ControllerType::Steam;
 
-    return ControllerTypes::Generic;
+    return ControllerType::Generic;
 }
 
 void INPUT::UpdatePrePoll()
@@ -89,6 +89,8 @@ void INPUT::UpdatePostPoll()
 
     if (Controller != -1 && glfwGetGamepadState(Controller, &State))
     {
+        CurrentControllerType = DetectControllerType(Controller);
+
         for (int i = 0; i <= GLFW_GAMEPAD_BUTTON_LAST; i++)
             GamepadButtonState[i] = State.buttons[i] == GLFW_PRESS;
 
@@ -97,6 +99,8 @@ void INPUT::UpdatePostPoll()
     }
     else
     {
+        CurrentControllerType = ControllerType::Generic;
+
         for (int i = 0; i <= GLFW_GAMEPAD_BUTTON_LAST; i++)
             GamepadButtonState[i] = false;
 
