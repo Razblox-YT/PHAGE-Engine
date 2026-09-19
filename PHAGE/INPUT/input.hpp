@@ -5,7 +5,28 @@ class INPUT
 {
 private:
     static GLFWwindow* WindowRef;
+    static bool KeyboardState[GLFW_KEY_LAST + 1];
+    static bool PreviousKeyboardState[GLFW_KEY_LAST + 1];
 
+    static bool MouseState[GLFW_MOUSE_BUTTON_LAST + 1];
+    static bool PreviousMouseState[GLFW_MOUSE_BUTTON_LAST + 1];
+
+    static bool GamepadButtonState[GLFW_GAMEPAD_BUTTON_LAST + 1];
+    static bool PreviousGamepadButtonState[GLFW_GAMEPAD_BUTTON_LAST + 1];
+
+    static float GamepadAxisState[GLFW_GAMEPAD_AXIS_LAST + 1];
+
+    static float MouseX;
+    static float MouseY;
+    static float MouseScrollY;
+
+    static double LastMouseX;
+    static double LastMouseY;
+
+    static void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+    static void MouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
+    static void CursorPositionCallback(GLFWwindow* window, double x, double y);
+    static void ScrollCallback(GLFWwindow* window, double xOffset, double yOffset);
 public:
     enum class KeyboardKey
     {
@@ -169,7 +190,8 @@ public:
     enum class MouseAxis
     {
         X,
-        Y
+        Y,
+        ScrollY
     };
 
     enum class GamepadAxis
@@ -183,8 +205,31 @@ public:
         R3Y = GLFW_GAMEPAD_AXIS_RIGHT_Y
     };
 
+    enum class ControllerTypes
+    {
+        Xbox,
+        PlayStation,
+        Nintendo,
+        Steam,
+        Generic
+    };
+
+    static ControllerTypes DetectControllerType(int controller);
+
+    enum class ControllerGlyphs
+    {
+        Auto,
+        Xbox,
+        PlayStation,
+        Nintendo,
+        Steam
+    };
+
+    static ControllerGlyphs GlyphType;
+
     static void Init(GLFWwindow* window);
-    static void Update();
+    static void UpdatePrePoll();
+    static void UpdatePostPoll();
 
     static bool IsKeyboardKeyJustPressed(KeyboardKey);
     static bool IsKeyboardKeyHeld(KeyboardKey);
