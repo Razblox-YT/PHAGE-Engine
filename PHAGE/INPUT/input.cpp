@@ -23,6 +23,7 @@ double INPUT::LastMouseX = 0.0;
 double INPUT::LastMouseY = 0.0;
 
 INPUT::ControllerGlyph INPUT::CurrentControllerGlyph = INPUT::ControllerGlyph::Auto;
+INPUT::ControllerType INPUT::CurrentControllerType = INPUT::ControllerType::Generic;
 
 INPUT::ControllerType INPUT::DetectControllerType(int controller)
 {
