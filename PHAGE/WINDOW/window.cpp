@@ -27,10 +27,10 @@ bool WINDOW::CreateWindow()
 
     glfwWindowHintString(
         GLFW_WAYLAND_APP_ID,
-        "ALTERED"
+        "PHAGE Engine Editor ALPHA v0.1.0"
     );
 
-    window = glfwCreateWindow(640, 480, "ALTERED", NULL, NULL);
+    window = glfwCreateWindow(INTERNAL_WIDTH, INTERNAL_HEIGHT, "PHAGE Engine Editor ALPHA v0.1.0", NULL, NULL);
 
     if (window == NULL)
     {

@@ -15,6 +15,6 @@ int main()
     }
 
     WINDOW::DestroyWindow();
-    LOGGER::Info("ALTERED has closed.");
+    LOGGER::Info("PHAGE has closed.");
     return 0;
 }

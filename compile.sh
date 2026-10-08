@@ -2,7 +2,7 @@
 
 set -e
 
-rm -rf ALTERED build
+rm -rf PEE build
 
 cleanup() {
     echo "Compile FAILED!"
@@ -16,7 +16,7 @@ cmake --build build --config Release
 cp -r assets build/
 
 # Copy executable to the project directory
-cp build/ALTERED ./ALTERED
+cp build/PEE ./PEE
 
 rm -rf build
 
@@ -25,11 +25,11 @@ trap - ERR
 echo "Compile SUCCESS!"
 
 while true; do
-    read -p "Do you want to launch ALTERED? [Y/n]: " yn
+    read -p "Do you want to launch PEE? [Y/n]: " yn
     case $yn in
         [Yy]* | "" )
-            echo "Launching ALTERED..."
-            ./ALTERED
+            echo "Launching PEE..."
+            ./PEE
             break
             ;;
         [Nn]* )
