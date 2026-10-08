@@ -1,3 +1,5 @@
+#include "object.hpp"
+
 bool OBJECT::IsActive() const
 {
     return Active;

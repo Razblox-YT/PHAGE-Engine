@@ -2,6 +2,7 @@
 
 #include "VBO/vbo.hpp"
 #include "VAO/vao.hpp"
+#include "../OBJECTS/CAMERA/camera.hpp"
 
 class RENDERER
 {
@@ -9,6 +10,7 @@ public:
     int RawOpenGLVersion;
     int OpenGLVersionMajor;
     int OpenGLVersionMinor;
+    static CAMERA* CurrentCamera;
     static bool InitGL();
     static void BeginFrame();
     static void Clear();

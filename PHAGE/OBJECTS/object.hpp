@@ -8,6 +8,7 @@ class OBJECT
 {
 public:
     StructTransform Transform;
+    StructTransform VisualTransform;
     std::uint64_t ID = 0;
     std::string Name;
 

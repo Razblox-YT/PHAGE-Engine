@@ -8,6 +8,8 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 
+CAMERA* RENDERER::CurrentCamera = nullptr;
+
 bool RENDERER::InitGL()
 {
     int RawOpenGLVersion = gladLoadGL(glfwGetProcAddress);
