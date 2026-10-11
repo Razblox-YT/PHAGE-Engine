@@ -15,6 +15,6 @@ int main()
     }
 
     WINDOW::DestroyWindow();
-    LOGGER::Info("PHAGE has closed.");
+    LOGGER::Info("PHAGE has exited.");
     return 0;
 }

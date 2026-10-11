@@ -2,7 +2,9 @@
 
 #include <cstdint>
 #include <string>
-#include "../MATH/transforms.hpp"
+#include "../MATH/math.hpp"
+#include "../RENDERER/VBO/vbo.hpp"
+#include "../RENDERER/VAO/vao.hpp"
 
 class OBJECT
 {
@@ -11,6 +13,9 @@ public:
     StructTransform VisualTransform;
     std::uint64_t ID = 0;
     std::string Name;
+
+    VBO ObjectVBO;
+    VAO ObjectVAO;
 
     void SetName(const std::string& NewName);
     const std::string& GetName() const;

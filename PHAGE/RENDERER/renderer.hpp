@@ -10,7 +10,9 @@ public:
     int RawOpenGLVersion;
     int OpenGLVersionMajor;
     int OpenGLVersionMinor;
+
     static CAMERA* CurrentCamera;
+    
     static bool InitGL();
     static void BeginFrame();
     static void Clear();
