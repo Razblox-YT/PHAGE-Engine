@@ -1,4 +1,6 @@
 #include "LOGGER/logger.hpp"
+#include <Windows.h>
+#undef CreateWindow
 #include "WINDOW/window.hpp"
 
 int main()

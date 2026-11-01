@@ -1,8 +1,20 @@
+#define INPUT Win32INPUT 
+#include <windows.h>
+
+#undef INPUT
+#undef CreateWindow
+#ifdef ERROR
+#undef ERROR
+#endif
+
 #include "window.hpp"
 #include "../LOGGER/logger.hpp"
 #include "../RENDERER/renderer.hpp"
 #include "../INPUT/input.hpp"
+
+#define GLFW_EXPOSE_NATIVE_WIN32
 #include <GLFW/glfw3.h>
+#include <GLFW/glfw3native.h>
 
 GLFWwindow* window = NULL;
 
@@ -86,4 +98,17 @@ void WINDOW::DestroyWindow()
         LOGGER::Info("Destroying Renderer!");
     }
     glfwTerminate();
+}
+
+int WINDOW::MessageWindow(const char* text, const char* title, MessageWindowButtons Buttons, bool HelpButton, MessageWindowIcons Icon, MessageWindowSelectedButton DefaultButton, MessageWindowBehaviour Behaviour)
+{
+    HWND nativeWindow = NULL;
+    if (window != NULL)
+    {
+        nativeWindow = glfwGetWin32Window(window);
+    }
+
+    unsigned int win32flags = static_cast<unsigned int>(Buttons) | (HelpButton ? 0x00004000L : 0) | static_cast<unsigned int>(Icon) | static_cast<unsigned int>(DefaultButton) | static_cast<unsigned int>(Behaviour);
+
+    return ::MessageBoxA(nativeWindow, text, title, win32flags);
 }

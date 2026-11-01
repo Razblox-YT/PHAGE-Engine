@@ -26,6 +26,7 @@ public:
     bool IsActive() const;
 
     virtual void Tick(float DeltaTime);
+    virtual void BeginPlay();
 
     virtual ~OBJECT() = default;
 };
