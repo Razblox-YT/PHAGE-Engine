@@ -12,6 +12,13 @@ set(BGFX_CUSTOM_TARGETS OFF CACHE BOOL "" FORCE)
 set(BGFX_AMALGAMATED ON CACHE BOOL "" FORCE)
 
 add_subdirectory(PHAGE/LIBRARIES/THIRD-PARTY/BGFX)
+
+set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+set(SDL_STATIC ON CACHE BOOL "" FORCE)
+set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+
+add_subdirectory(PHAGE/LIBRARIES/THIRD-PARTY/SDL3)
+
 set_target_properties(bx bimg bgfx PROPERTIES CXX_STANDARD 17)
 
 file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS
@@ -30,4 +37,5 @@ target_link_libraries(
         bgfx
         bx
         bimg
+        SDL3::SDL3
 )
