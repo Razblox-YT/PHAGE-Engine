@@ -1,36 +1,57 @@
 #include "window.hpp"
 #include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
-#include <logger.hpp>
+#include "../LOGGER/logger.hpp"
 
-bool CreateWindow()
+SDL_Window *WindowPointer;
+static bool WindowShouldClose = false;
+
+bool WINDOW::CreateWindow()
 {
     SDL_Init(SDL_INIT_VIDEO);
 
-    WINDOW::WindowPointer = SDL_CreateWindow(
+    WindowPointer = SDL_CreateWindow(
         "PHAGE Engine Editor",
         640,
         480,
+        SDL_WINDOW_MAXIMIZED
     );
 
-    if (WINDOW::WindowPointer == NULL)
+    if (WindowPointer == NULL)
     {
-        LOGGER::Fatal("Could not create window!")
+        LOGGER::Fatal("Could not create window!");
+        return false;
     };
+
+    return true;
 }
 
-bool ShouldClose()
+bool WINDOW::ShouldClose()
 {
-    return false;
+    return WindowShouldClose;
 }
 
-void DestroyWindow()
+void WINDOW::DestroyWindow()
 {
-    SDL_DestroyWindow(WINDOW::WindowPointer);
+    SDL_DestroyWindow(WindowPointer);
     SDL_Quit();
 }
 
-void Poll()
+void WINDOW::Poll()
 {
-    LOGGER::Info("Polling...");
+    SDL_Event Event;
+
+    while(SDL_PollEvent(&Event))
+    {
+        switch (Event.type)
+        {
+            case SDL_EVENT_QUIT:
+                WindowShouldClose = true;
+                break;
+            
+            case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+                WindowShouldClose = true;
+                break;
+        }
+    }
+    //Render
 }

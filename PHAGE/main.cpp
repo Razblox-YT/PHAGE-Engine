@@ -3,11 +3,14 @@
 
 int main()
 {
-    WINDOW::CreateWindow();
+    if (!WINDOW::CreateWindow())
+    {
+        return 1;
+    };
 
     while (!WINDOW::ShouldClose())
     {
-        WINDOW::Poll()
+        WINDOW::Poll();
     };
 
     WINDOW::DestroyWindow();
