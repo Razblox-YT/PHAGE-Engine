@@ -7,4 +7,10 @@ public:
     static bool ShouldClose();
     static void DestroyWindow();
     static void Poll();
+
+    static SDL_Window* GetWindowPointer();
+    
+    static int GetWidth();
+    static int GetHeight();
+    static float GetWindowFrameRate();
 };
