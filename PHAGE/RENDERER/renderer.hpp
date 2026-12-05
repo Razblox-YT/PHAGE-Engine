@@ -9,4 +9,6 @@ public:
     static void Shutdown();
 
     static unsigned int GetFrameCounter();
+
+    static void SetViewClearColor(uint8_t r, uint8_t g, uint8_t b);
 };

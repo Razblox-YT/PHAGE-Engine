@@ -6,41 +6,6 @@
 
 unsigned int FrameCounter = 0;
 
-bgfx::ShaderHandle loadShader(const char *FILENAME)
-{
-    const char* shaderPath = "???";
-
-    switch(bgfx::getRendererType()) {
-        case bgfx::RendererType::Noop:
-        case bgfx::RendererType::Direct3D9:  shaderPath = "shaders/dx9/";   break;
-        case bgfx::RendererType::Direct3D11:
-        case bgfx::RendererType::Direct3D12: shaderPath = "shaders/dx11/";  break;
-        case bgfx::RendererType::Gnm:        shaderPath = "shaders/pssl/";  break;
-        case bgfx::RendererType::Metal:      shaderPath = "shaders/metal/"; break;
-        case bgfx::RendererType::OpenGL:     shaderPath = "shaders/glsl/";  break;
-        case bgfx::RendererType::OpenGLES:   shaderPath = "shaders/essl/";  break;
-        case bgfx::RendererType::Vulkan:     shaderPath = "shaders/spirv/"; break;
-    }
-
-    size_t shaderLen = strlen(shaderPath);
-    size_t fileLen = strlen(FILENAME);
-    char *filePath = (char *)malloc(shaderLen + fileLen);
-    memcpy(filePath, shaderPath, shaderLen);
-    memcpy(&filePath[shaderLen], FILENAME, fileLen);
-
-    FILE *file = fopen(FILENAME, "rb");
-    fseek(file, 0, SEEK_END);
-    long fileSize = ftell(file);
-    fseek(file, 0, SEEK_SET);
-
-    const bgfx::Memory *mem = bgfx::alloc(fileSize + 1);
-    fread(mem->data, 1, fileSize, file);
-    mem->data[mem->size - 1] = '\0';
-    fclose(file);
-
-    return bgfx::createShader(mem);
-}
-
 bool RENDERER::Init()
 {
     void* nativeWindowHandle = SDL_GetPointerProperty(
@@ -56,7 +21,7 @@ bool RENDERER::Init()
 
     bgfx::Init bgfxInit{};
     bgfxInit.platformData.nwh = nativeWindowHandle;
-    bgfxInit.type = bgfx::RendererType::Count;
+    bgfxInit.type = bgfx::RendererType::Count; // Automatically select the renderer type
     bgfxInit.platformData.type = bgfx::NativeWindowHandleType::Default;
     bgfxInit.resolution.width = static_cast<uint32_t>(WINDOW::GetWidth());
     bgfxInit.resolution.height = static_cast<uint32_t>(WINDOW::GetHeight());
@@ -68,14 +33,17 @@ bool RENDERER::Init()
         return false;
     }
 
-    bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x303030ff, 1.0f, 0);
+    bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x000000ff, 1.0f, 0);
     bgfx::setViewRect(0, 0, 0, static_cast<uint16_t>(WINDOW::GetWidth()), static_cast<uint16_t>(WINDOW::GetHeight()));
+    bgfx::setViewFrameBuffer(0, BGFX_INVALID_HANDLE);
     
     return true;
 }
 
 void RENDERER::Render()
 {
+    bgfx::touch(0);
+
     bgfx::frame();
     FrameCounter++;
 }
@@ -88,4 +56,14 @@ void RENDERER::Shutdown()
 unsigned int RENDERER::GetFrameCounter()
 {
     return FrameCounter;
+}
+
+void RENDERER::SetViewClearColor(uint8_t r, uint8_t g, uint8_t b)
+{
+    uint32_t rgba = (static_cast<uint32_t>(r) << 24) |
+                    (static_cast<uint32_t>(g) << 16) |
+                    (static_cast<uint32_t>(b) << 8) |
+                    static_cast<uint32_t>(255);
+
+    bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, rgba, 1.0f, 0);
 }
