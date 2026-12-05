@@ -1,4 +1,4 @@
 .vs/
 build/
-"PHAGE\BUILD\BINARIES\WIN64\PHAGE Engine Editor.exe"
+PHAGE\BUILD\BINARIES\WIN64\*.exe
 PEE.lnk
